@@ -1,0 +1,14 @@
+"use strict";
+const assert = require("node:assert/strict");
+const { calculateCost } = require("./calculator.js");
+const close = (actual, expected) => assert.ok(Math.abs(actual - expected) < 1e-9);
+const base = { inputTokens: 10000, outputTokens: 2000, inputPrice: 1, outputPrice: 4, requests: 1000 };
+const result = calculateCost(base);
+close(result.perRequest, 0.018);
+close(result.perMonth, 18);
+assert.deepEqual(calculateCost({ ...base, inputTokens: 0, outputTokens: 0 }), { perRequest: 0, perMonth: 0 });
+assert.throws(() => calculateCost({ ...base, inputPrice: -1 }), RangeError);
+assert.throws(() => calculateCost({ ...base, requests: 1.5 }), RangeError);
+assert.throws(() => calculateCost({ ...base, outputPrice: Infinity }), RangeError);
+assert.throws(() => calculateCost({ ...base, inputTokens: 1e308, inputPrice: 1e308 }), RangeError);
+console.log("All calculator tests passed.");

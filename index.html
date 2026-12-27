@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>API Cost Calculator</title>
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="calculator.js"></script>
+</head>
+<body>
+  <main>
+    <header><span class="eyebrow">GPT-WEB · TOOLS</span><h1>AI API 费用计算器</h1>
+      <p>输入预计 Token 用量、每百万 Token 单价，估算单次和每月费用。所有计算在本地完成，不需要 API 密钥。</p>
+    </header>
+    <form id="calculator">
+      <fieldset><legend>单次请求</legend>
+        <label>输入 Token 数<input id="inputTokens" type="number" min="0" step="1" value="10000" required></label>
+        <label>输出 Token 数<input id="outputTokens" type="number" min="0" step="1" value="2000" required></label>
+      </fieldset>
+      <fieldset><legend>价格与用量</legend>
+        <label>输入价（USD / 百万 Token）<input id="inputPrice" type="number" min="0" step="any" value="1" required></label>
+        <label>输出价（USD / 百万 Token）<input id="outputPrice" type="number" min="0" step="any" value="4" required></label>
+        <label>每月请求次数<input id="requests" type="number" min="0" step="1" value="1000" required></label>
+      </fieldset>
+      <button type="submit">重新计算</button>
+      <p id="error" role="alert" hidden></p>
+    </form>
+    <section class="results" aria-live="polite">
+      <article><span>每次请求</span><strong id="perRequest">—</strong></article>
+      <article><span>每月预估</span><strong id="perMonth">—</strong></article>
+    </section>
+    <footer>默认价格仅是示例。实际计费可能包括缓存、工具调用和其他费项，请以服务商账单为准。</footer>
+  </main>
+</body>
+</html>
